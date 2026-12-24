@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Notebook — For Batbotyy 🤍</title>
+  <!-- Tailwind CSS for responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Romantic cursive + clean rounded UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --denim-dark: #101b33;
+      --denim-mid: #1a2a4a;
+      --cream: #fdf6e3;
+      --cream-edge: #f2e4c4;
+      --burgundy: #6b1f2e;
+      --gold: #e6c373;
+      --gold-light: #f9e6b3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--burgundy);
+      /* Deep navy denim diagonal twill texture + subtle New Year gold glow */
+      background-color: var(--denim-dark);
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.16) 0px,
+          rgba(0, 0, 0, 0.16) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        radial-gradient(circle at 18% 12%, rgba(230, 195, 115, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(107, 31, 46, 0.22), transparent 55%),
+        linear-gradient(160deg, var(--denim-dark) 0%, var(--denim-mid) 55%, #0c1426 100%);
+      overflow-x: hidden;
+    }
+
+    /* Non-blocking ambient New Year 2027 gold sparkles */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ambient-star {
+      position: absolute;
+      top: -24px;
+      pointer-events: none;
+      user-select: none;
+      color: var(--gold-light);
+      opacity: 0.7;
+      filter: drop-shadow(0 0 6px rgba(230, 195, 115, 0.75));
+      animation: driftDown linear infinite;
+    }
+
+    @keyframes driftDown {
+      0% { transform: translateY(-4vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(104vh) rotate(320deg); opacity: 0; }
+    }
+
+    /* Subtle white stitched notebook border */
+    .stitch-frame {
+      position: fixed;
+      inset: 10px;
+      border: 2px dashed rgba(255, 255, 255, 0.32);
+      border-radius: 20px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+
+    /* Two-view state controller */
+    #lock-screen {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      gap: 1.5rem;
+    }
+
+    #gift-app {
+      position: relative;
+      z-index: 10;
+      display: none;
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 5rem 1rem;
+    }
+
+    .font-script { font-family: 'Dancing Script', cursive; }
+    .font-caveat { font-family: 'Caveat', cursive; }
+
+    /* Cream scalloped-lace vintage scrapbook card */
+    .lace-card {
+      position: relative;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(rgba(107, 31, 46, 0.035) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(242, 228, 196, 0.5));
+      background-size: 16px 16px, 100% 100%;
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+      z-index: 12;
+    }
+
+    .lace-card::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 26px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10px 0, transparent 5.5px, var(--cream-edge) 6px, var(--cream) 8px) 0 0 / 20px 20px repeat-x,
+        radial-gradient(circle at 10px 100%, transparent 5.5px, var(--cream-edge) 6px, var(--cream) 8px) 0 100% / 20px 20px repeat-x,
+        radial-gradient(circle at 0 10px, transparent 5.5px, var(--cream-edge) 6px, var(--cream) 8px) 0 0 / 20px 20px repeat-y,
+        radial-gradient(circle at 100% 10px, transparent 5.5px, var(--cream-edge) 6px, var(--cream) 8px) 100% 0 / 20px 20px repeat-y;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.38));
+    }
+
+    .lace-card::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dotted rgba(107, 31, 46, 0.25);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .sticker {
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .float-gentle {
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    /* Password dot indicators */
+    .pwd-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      border: 2px solid rgba(253, 246, 227, 0.75);
+      background: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .pwd-dot.filled {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: scale(1.15);
+      box-shadow: 0 0 10px rgba(249, 230, 179, 0.8);
+    }
+
+    /* Touch-friendly keypad buttons */
+    .keypad-btn {
+      position: relative;
+      z-index: 20;
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: rgba(253, 246, 227, 0.12);
+      border: 1.5px solid rgba(253, 246, 227, 0.35);
+      color: var(--cream);
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .keypad-btn:hover {
+      background: rgba(249, 230, 179, 0.22);
+      border-color: var(--gold-light);
+    }
+
+    .keypad-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Stitched denim snap-button clasp */
+    .snap-clasp-btn {
+      position: relative;
+      z-index: 20;
+      background: linear-gradient(160deg, #243860, #16233d);
+      border: 2px solid rgba(249, 230, 179, 0.45);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .snap-clasp-btn::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    .snap-clasp-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .snap-clasp-btn:active {
+      transform: scale(0.97);
+    }
+
+    .metallic-snap {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff, #d9dfe8 48%, #7b889c 100%);
+      border: 2px solid #f1f5f9;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Washi tape & Polaroids */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 20px;
+      background: rgba(249, 230, 179, 0.78);
+      border-left: 2px dotted rgba(255, 255, 255, 0.7);
+      border-right: 2px dotted rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    .polaroid {
+      position: relative;
+      background: #fffdf7;
+      padding: 10px 10px 14px 10px;
+      border-radius: 10px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+    }
+
+    .polaroid.drag-over {
+      outline: 2px dashed #e6c373;
+      outline-offset: 4px;
+      transform: scale(1.04) !important;
+    }
+
+    /* Secret Envelope Animation */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 316px;
+      height: 210px;
+      margin: 0 auto;
+      cursor: pointer;
+      perspective: 1000px;
+      touch-action: manipulation;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #7d2537, #551623);
+      border: 1.5px solid rgba(249, 230, 179, 0.45);
+      border-radius: 12px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(180deg, #912b40, #651b2a);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fff6d6, #e6c373 58%, #a67c2e 100%);
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+      pointer-events: none;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      height: 174px;
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 14px;
+      border: 1.5px dashed rgba(107, 31, 46, 0.35);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .envelope-wrapper.open .envelope-letter {
+      transform: translateY(-104px);
+      z-index: 6;
+    }
+
+    /* Confetti burst pieces */
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 100;
+      font-size: 20px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shakeError 0.42s ease;
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Non-blocking ambient sparkles & white stitched border -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+  <div class="stitch-frame" aria-hidden="true"></div>
+
+  <!-- ============================================================ -->
+  <!-- VIEW 1: LOCK SCREEN (#lock-screen, visible by default)      -->
+  <!-- ============================================================ -->
+  <section id="lock-screen" aria-label="Password Lock Screen">
+    <!-- Cream Lace Cover Card -->
+    <div class="lace-card w-full max-w-[330px] text-center py-8 px-6 -rotate-1">
+      <!-- Teddy Bear SVG Sticker -->
+      <div class="sticker float-gentle absolute -top-10 -right-5 w-20 h-20">
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="34" cy="30" r="14" fill="#7c5238" />
+          <circle cx="34" cy="30" r="7" fill="#a87c5d" />
+          <circle cx="86" cy="30" r="14" fill="#7c5238" />
+          <circle cx="86" cy="30" r="7" fill="#a87c5d" />
+          <ellipse cx="60" cy="86" rx="26" ry="22" fill="#7c5238" />
+          <ellipse cx="60" cy="88" rx="14" ry="12" fill="#a87c5d" />
+          <ellipse cx="60" cy="52" rx="30" ry="25" fill="#7c5238" />
+          <ellipse cx="60" cy="58" rx="11" ry="8" fill="#c49d7e" />
+          <ellipse cx="60" cy="55" rx="4" ry="3" fill="#2c1a12" />
+          <circle cx="48" cy="46" r="3.5" fill="#21130d" />
+          <circle cx="72" cy="46" r="3.5" fill="#21130d" />
+          <path d="M77 20 L86 24 L79 30 Z" fill="#f3a6c0" />
+          <path d="M95 19 L86 24 L93 30 Z" fill="#f3a6c0" />
+          <circle cx="86" cy="24" r="3" fill="#e2769b" />
+        </svg>
+      </div>
+
+      <!-- Gold Star Sticker -->
+      <div class="sticker absolute -bottom-6 -left-5 w-14 h-14 -rotate-12">
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M32 4 L40 22 L60 24 L45 38 L49 58 L32 48 L15 58 L19 38 L4 24 L24 22 Z" fill="#e6c373" stroke="#b58d35" stroke-width="2" />
+        </svg>
+      </div>
+
+      <p class="font-caveat text-2xl text-[#6b1f2e]/85 mb-0.5">A special gift for</p>
+      <h1 class="font-script text-5xl font-bold text-[#6b1f2e] leading-tight mb-1">
+        My Notebook
+      </h1>
+      <p class="font-caveat text-2xl text-[#6b1f2e]">Batbotyy 🤍</p>
+      <div class="mt-3 inline-block px-4 py-1 rounded-full bg-[#6b1f2e]/10 border border-[#6b1f2e]/20 text-[11px] font-semibold tracking-wider uppercase text-[#6b1f2e]">
+        New Year 2027 ✨
+      </div>
+    </div>
+
+    <!-- Password Controls -->
+    <div id="pwd-panel" class="w-full max-w-[300px] text-center space-y-3">
+      <p class="font-caveat text-3xl text-[#fdf6e3] tracking-wide">password</p>
+
+      <!-- 4 Dot Indicators -->
+      <div class="flex items-center justify-center gap-4 py-1" aria-live="polite">
+        <span class="pwd-dot" id="dot-0"></span>
+        <span class="pwd-dot" id="dot-1"></span>
+        <span class="pwd-dot" id="dot-2"></span>
+        <span class="pwd-dot" id="dot-3"></span>
+      </div>
+
+      <p class="text-xs text-[#f9e6b3]/90">Hint: 2027</p>
+      <p id="pwd-error" class="text-xs font-semibold text-rose-300 min-h-[16px]"></p>
+
+      <!-- Direct Input + Unlock Button -->
+      <div class="flex gap-2">
+        <input
+          id="pwd-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="Enter 2027"
+          class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-white/10 border border-dashed border-[#f9e6b3]/60 text-center text-[#fdf6e3] placeholder-[#fdf6e3]/60 text-sm focus:outline-none focus:ring-2 focus:ring-[#f9e6b3]"
+        />
+        <button
+          id="unlock-btn"
+          type="button"
+          class="px-4 py-2 rounded-full bg-[#e6c373] hover:bg-[#f2d68d] text-[#101b33] text-sm font-bold cursor-pointer transition active:scale-95 shrink-0"
+        >
+          Unlock
+        </button>
+      </div>
+
+      <!-- Numeric Keypad (Event Delegated) -->
+      <div id="keypad" class="grid grid-cols-3 gap-3 justify-items-center pt-2">
+        <button type="button" class="keypad-btn" data-key="1">1</button>
+        <button type="button" class="keypad-btn" data-key="2">2</button>
+        <button type="button" class="keypad-btn" data-key="3">3</button>
+        <button type="button" class="keypad-btn" data-key="4">4</button>
+        <button type="button" class="keypad-btn" data-key="5">5</button>
+        <button type="button" class="keypad-btn" data-key="6">6</button>
+        <button type="button" class="keypad-btn" data-key="7">7</button>
+        <button type="button" class="keypad-btn" data-key="8">8</button>
+        <button type="button" class="keypad-btn" data-key="9">9</button>
+        <button type="button" class="keypad-btn text-base" data-action="clear" aria-label="Clear">C</button>
+        <button type="button" class="keypad-btn" data-key="0">0</button>
+        <button type="button" class="keypad-btn text-lg" data-action="back" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+
+    <!-- Stitched Metallic Snap-Button Clasp / Instant Open Bypass -->
+    <button
+      id="open-now-btn"
+      type="button"
+      class="snap-clasp-btn w-full max-w-[260px] rounded-full py-3 px-6 flex items-center justify-center gap-3 text-white font-semibold tracking-wide"
+    >
+      <span class="metallic-snap" aria-hidden="true">
+        <span class="text-[#1a2a4a] text-xs font-bold">♥</span>
+      </span>
+      <span class="font-caveat text-2xl tracking-wide text-[#fdf6e3]">Open Now</span>
+    </button>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW 2: GIFT SCRAPBOOK (#gift-app, hidden by default)        -->
+  <!-- ============================================================ -->
+  <main id="gift-app" class="space-y-12">
+    <!-- Header -->
+    <header class="text-center space-y-1">
+      <span class="inline-block px-4 py-1 rounded-full border border-dashed border-[#f9e6b3]/70 text-[#f9e6b3] text-xs font-semibold tracking-widest uppercase">
+        Happy New Year 2027 ✨
+      </span>
+      <h2 class="font-script text-5xl text-[#fdf6e3] drop-shadow">For Batbotyy</h2>
+    </header>
+
+    <!-- Long Reconciliation & New Year 2027 Message Card -->
+    <section class="relative px-1">
+      <div class="lace-card rotate-[0.6deg] text-center px-6 py-9">
+        <!-- Teddy Bear Sticker -->
+        <div class="sticker float-gentle absolute -top-9 -right-4 w-16 h-16">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="34" cy="30" r="14" fill="#7c5238" />
+            <circle cx="34" cy="30" r="7" fill="#a87c5d" />
+            <circle cx="86" cy="30" r="14" fill="#7c5238" />
+            <circle cx="86" cy="30" r="7" fill="#a87c5d" />
+            <ellipse cx="60" cy="86" rx="26" ry="22" fill="#7c5238" />
+            <ellipse cx="60" cy="88" rx="14" ry="12" fill="#a87c5d" />
+            <ellipse cx="60" cy="52" rx="30" ry="25" fill="#7c5238" />
+            <ellipse cx="60" cy="58" rx="11" ry="8" fill="#c49d7e" />
+            <ellipse cx="60" cy="55" rx="4" ry="3" fill="#2c1a12" />
+            <circle cx="48" cy="46" r="3.5" fill="#21130d" />
+            <circle cx="72" cy="46" r="3.5" fill="#21130d" />
+            <path d="M77 20 L86 24 L79 30 Z" fill="#f3a6c0" />
+            <path d="M95 19 L86 24 L93 30 Z" fill="#f3a6c0" />
+            <circle cx="86" cy="24" r="3" fill="#e2769b" />
+          </svg>
+        </div>
+
+        <!-- White Plumeria Flower Sticker -->
+        <div class="sticker absolute -bottom-6 -left-5 w-16 h-16">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <g transform="translate(50,50)">
+              <ellipse cx="0" cy="-22" rx="12" ry="22" fill="#ffffff" transform="rotate(0)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="22" fill="#fbf8ef" transform="rotate(72)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="22" fill="#ffffff" transform="rotate(144)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="22" fill="#fbf8ef" transform="rotate(216)" />
+              <ellipse cx="0" cy="-22" rx="12" ry="22" fill="#ffffff" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="11" fill="#f6d358" />
+              <circle cx="0" cy="0" r="5" fill="#e6a825" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="font-script text-[1.8rem] leading-snug text-[#6b1f2e]">
+          Just a little reminder that you're such a special person to me, Batbotyy. I'm truly sorry for any moment that made you upset. As we step into 2027, I don't want to leave any misunderstanding behind—only love, laughter, and new memories with you. Happy New Year
+        </p>
+      </div>
+    </section>
+
+    <!-- Time Counter (Since 9 / 2014 — NO day shown + New Year 2027 Countdown) -->
+    <section class="relative px-1">
+      <div class="lace-card -rotate-[0.6deg] text-center">
+        <p class="font-caveat text-2xl text-[#6b1f2e]/85">Together</p>
+        <h3 class="font-script text-4xl font-bold text-[#6b1f2e] mb-4">Since 9 / 2014</h3>
+
+        <div class="rounded-2xl bg-[#6b1f2e]/10 border border-[#6b1f2e]/20 py-4 px-4 mb-4">
+          <p id="cnt-years-months" class="font-script text-3xl font-bold text-[#6b1f2e]">
+            12 Years, 3 Months
+          </p>
+          <p class="text-xs font-medium text-[#6b1f2e]/80 mt-1">of memories, smiles &amp; growing together</p>
+        </div>
+
+        <div class="rounded-2xl bg-[#1a2a4a] text-[#fdf6e3] py-3.5 px-4 border border-dashed border-[#f9e6b3]/60 shadow">
+          <p class="text-[11px] uppercase tracking-widest text-[#f9e6b3] font-semibold mb-1">
+            Countdown to New Year 2027
+          </p>
+          <p id="ny-countdown" class="font-caveat text-2xl tracking-wider">Loading...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Song Section -->
+    <section class="relative px-1">
+      <div class="lace-card rotate-[0.5deg] text-center space-y-4">
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-2xl">🎵</span>
+          <h3 class="font-script text-4xl font-bold text-[#6b1f2e]">Our Song</h3>
+        </div>
+
+        <!-- Vintage Cassette Reels -->
+        <div class="flex items-center justify-center gap-5 py-1">
+          <div id="reel-left" class="w-10 h-10 rounded-full border-4 border-dashed border-[#6b1f2e] flex items-center justify-center">
+            <div class="w-3 h-3 rounded-full bg-[#6b1f2e]"></div>
+          </div>
+          <span class="font-caveat text-2xl text-[#6b1f2e]">2027 Soundtrack</span>
+          <div id="reel-right" class="w-10 h-10 rounded-full border-4 border-dashed border-[#6b1f2e] flex items-center justify-center">
+            <div class="w-3 h-3 rounded-full bg-[#6b1f2e]"></div>
+          </div>
+        </div>
+
+        <!-- Built-in Web Audio Music-Box Chime -->
+        <button
+          id="music-toggle-btn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-full bg-[#1a2a4a] text-[#fdf6e3] font-semibold text-sm flex items-center justify-center gap-2 shadow cursor-pointer transition active:scale-95"
+        >
+          <span id="music-icon">▶</span>
+          <span id="music-label">Play Music-Box Chime</span>
+        </button>
+
+        <!-- Spotify / YouTube Link Launcher -->
+        <div class="flex gap-2 pt-1">
+          <input
+            id="song-link-input"
+            type="url"
+            placeholder="Paste Spotify or YouTube link..."
+            class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-white/85 border border-[#6b1f2e]/25 text-xs text-[#6b1f2e] placeholder-[#6b1f2e]/50 focus:outline-none focus:ring-2 focus:ring-[#e6c373]"
+          />
+          <button
+            id="open-song-btn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-[#6b1f2e] hover:bg-[#531622] text-[#fdf6e3] text-xs font-bold cursor-pointer transition active:scale-95 shrink-0"
+          >
+            Open
+          </button>
+        </div>
+        <p id="song-feedback" class="hidden text-xs font-semibold text-rose-700"></p>
+      </div>
+    </section>
+
+    <!-- 8 Taped Polaroid Photo Frames -->
+    <section class="space-y-5">
+      <div class="text-center space-y-2">
+        <h3 class="font-script text-4xl text-[#fdf6e3]">Our Memories</h3>
+        <p class="text-xs text-[#f9e6b3]/90">Tap or drop a photo into any of the 8 frames • Edit captions 📸</p>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <span id="save-status-badge" class="px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-300/40 text-emerald-200 text-[11px] font-semibold">
+            ✓ Saved locally
+          </span>
+          <button
+            id="export-backup-btn"
+            type="button"
+            class="px-3 py-1 rounded-full bg-[#fdf6e3]/15 hover:bg-[#fdf6e3]/25 border border-[#f9e6b3]/50 text-[#fdf6e3] text-[11px] font-semibold cursor-pointer transition active:scale-95"
+          >
+            Export Backup JSON
+          </button>
+          <label
+            for="import-backup-input"
+            class="px-3 py-1 rounded-full bg-[#e6c373]/90 hover:bg-[#f2d68d] text-[#101b33] text-[11px] font-bold cursor-pointer transition active:scale-95"
+          >
+            Import Backup JSON
+          </label>
+          <input id="import-backup-input" type="file" accept="application/json,.json" class="hidden" />
+        </div>
+        <p id="backup-feedback" class="text-[11px] text-[#f9e6b3] min-h-[16px]"></p>
+      </div>
+
+      <div id="polaroid-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+        <div class="polaroid -rotate-2" data-slot="0">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="0"
+            title="Clear photo 1"
+            aria-label="Clear photo 1"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-0" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-0" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+1" alt="Memory 1" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-0" type="file" accept="image/*" class="hidden photo-input" data-slot="0" data-target="photo-0" />
+          <input type="text" value="Memory #1" data-caption-slot="0" aria-label="Caption 1" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid rotate-2" data-slot="1">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="1"
+            title="Clear photo 2"
+            aria-label="Clear photo 2"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-1" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-1" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+2" alt="Memory 2" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-1" type="file" accept="image/*" class="hidden photo-input" data-slot="1" data-target="photo-1" />
+          <input type="text" value="Memory #2" data-caption-slot="1" aria-label="Caption 2" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid rotate-1" data-slot="2">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="2"
+            title="Clear photo 3"
+            aria-label="Clear photo 3"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-2" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-2" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+3" alt="Memory 3" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-2" type="file" accept="image/*" class="hidden photo-input" data-slot="2" data-target="photo-2" />
+          <input type="text" value="Memory #3" data-caption-slot="2" aria-label="Caption 3" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid -rotate-2" data-slot="3">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="3"
+            title="Clear photo 4"
+            aria-label="Clear photo 4"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-3" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-3" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+4" alt="Memory 4" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-3" type="file" accept="image/*" class="hidden photo-input" data-slot="3" data-target="photo-3" />
+          <input type="text" value="Memory #4" data-caption-slot="3" aria-label="Caption 4" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid rotate-2" data-slot="4">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="4"
+            title="Clear photo 5"
+            aria-label="Clear photo 5"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-4" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-4" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+5" alt="Memory 5" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-4" type="file" accept="image/*" class="hidden photo-input" data-slot="4" data-target="photo-4" />
+          <input type="text" value="Memory #5" data-caption-slot="4" aria-label="Caption 5" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid -rotate-1" data-slot="5">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="5"
+            title="Clear photo 6"
+            aria-label="Clear photo 6"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-5" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-5" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+6" alt="Memory 6" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-5" type="file" accept="image/*" class="hidden photo-input" data-slot="5" data-target="photo-5" />
+          <input type="text" value="Memory #6" data-caption-slot="5" aria-label="Caption 6" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid -rotate-2" data-slot="6">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="6"
+            title="Clear photo 7"
+            aria-label="Clear photo 7"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-6" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-6" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+7" alt="Memory 7" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-6" type="file" accept="image/*" class="hidden photo-input" data-slot="6" data-target="photo-6" />
+          <input type="text" value="Memory #7" data-caption-slot="6" aria-label="Caption 7" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+
+        <div class="polaroid rotate-2" data-slot="7">
+          <div class="washi-tape"></div>
+          <button
+            type="button"
+            data-clear-slot="7"
+            title="Clear photo 8"
+            aria-label="Clear photo 8"
+            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#101b33]/80 text-[#fdf6e3] text-xs font-bold flex items-center justify-center cursor-pointer hover:bg-[#6b1f2e]"
+          >×</button>
+          <label for="photo-input-7" class="block cursor-pointer">
+            <div class="aspect-square bg-[#f2e4c4] rounded overflow-hidden">
+              <img id="photo-7" src="https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+8" alt="Memory 8" class="w-full h-full object-cover" />
+            </div>
+          </label>
+          <input id="photo-input-7" type="file" accept="image/*" class="hidden photo-input" data-slot="7" data-target="photo-7" />
+          <input type="text" value="Memory #8" data-caption-slot="7" aria-label="Caption 8" class="w-full text-center font-caveat text-xl text-[#6b1f2e] bg-transparent mt-2 focus:outline-none" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Secret Surprise Envelope -->
+    <section class="pt-4 text-center space-y-4">
+      <div>
+        <h3 class="font-script text-4xl text-[#fdf6e3]">Open Surprise 💌</h3>
+        <p class="text-xs text-[#f9e6b3]/90 mt-1">Tap the golden wax seal to reveal your note</p>
+      </div>
+
+      <div class="pt-24">
+        <div id="secret-envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open surprise envelope">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">
+            <span class="text-[#6b1f2e] text-xl">♥</span>
+          </div>
+          <div class="envelope-letter">
+            <p class="font-script text-xl leading-snug text-[#6b1f2e]">
+              Peace treaty? 🤍<br />
+              Let's start 2027 with a hug, a coffee date, and zero bad vibes. I love you, Batbotyy!
+            </p>
+          </div>
+          <div class="envelope-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-8 space-y-2">
+      <p class="font-caveat text-2xl text-[#f9e6b3]">Made with love for Batbotyy 🤍</p>
+      <button id="lock-btn" type="button" class="text-xs text-white/80 underline hover:text-[#f9e6b3] px-3 py-1 cursor-pointer">
+        🔒 Lock Notebook
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const CORRECT_PASSWORD = '2027';
+      let passwordBuffer = '';
+
+      const lockScreen = document.getElementById('lock-screen');
+      const giftApp = document.getElementById('gift-app');
+      const pwdPanel = document.getElementById('pwd-panel');
+      const pwdInput = document.getElementById('pwd-input');
+      const pwdError = document.getElementById('pwd-error');
+      const keypad = document.getElementById('keypad');
+      const unlockBtn = document.getElementById('unlock-btn');
+      const openNowBtn = document.getElementById('open-now-btn');
+      const lockBtn = document.getElementById('lock-btn');
+
+      const dots = [
+        document.getElementById('dot-0'),
+        document.getElementById('dot-1'),
+        document.getElementById('dot-2'),
+        document.getElementById('dot-3')
+      ];
+
+      function launchConfetti(count) {
+        const glyphs = ['🤍', '✨', '⭐', '💛', '✦'];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.textContent = glyphs[i % glyphs.length];
+          piece.style.left = (Math.random() * 94 + 3) + 'vw';
+          piece.style.animationDuration = (Math.random() * 1.8 + 1.8) + 's';
+          piece.style.animationDelay = (Math.random() * 0.25) + 's';
+          document.body.appendChild(piece);
+          setTimeout(function () {
+            piece.remove();
+          }, 4200);
+        }
+      }
+
+      function syncDots() {
+        for (let i = 0; i < 4; i++) {
+          dots[i].classList.toggle('filled', i < passwordBuffer.length);
+        }
+        pwdInput.value = passwordBuffer;
+      }
+
+      function unlockNotebook() {
+        pwdError.textContent = '';
+        lockScreen.style.display = 'none';
+        giftApp.style.display = 'block';
+        giftApp.classList.add('fade-in');
+        window.scrollTo(0, 0);
+        launchConfetti(26);
+      }
+
+      function lockNotebook() {
+        passwordBuffer = '';
+        syncDots();
+        pwdError.textContent = '';
+        giftApp.style.display = 'none';
+        lockScreen.style.display = 'flex';
+        window.scrollTo(0, 0);
+      }
+
+      function submitPassword(candidate) {
+        const code = (candidate || passwordBuffer || pwdInput.value || '').trim();
+        if (code === CORRECT_PASSWORD) {
+          unlockNotebook();
+        } else {
+          pwdError.textContent = 'Wrong password — try 2027 ✨';
+          pwdPanel.classList.remove('shake');
+          void pwdPanel.offsetWidth;
+          pwdPanel.classList.add('shake');
+          passwordBuffer = '';
+          syncDots();
+        }
+      }
+
+      // Event delegation for numeric keypad
+      keypad.addEventListener('click', function (e) {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        pwdError.textContent = '';
+
+        const action = btn.getAttribute('data-action');
+        const key = btn.getAttribute('data-key');
+
+        if (action === 'clear') {
+          passwordBuffer = '';
+          syncDots();
+          return;
+        }
+        if (action === 'back') {
+          passwordBuffer = passwordBuffer.slice(0, -1);
+          syncDots();
+          return;
+        }
+        if (key !== null && passwordBuffer.length < 4) {
+          passwordBuffer += key;
+          syncDots();
+          if (passwordBuffer.length === 4) {
+            setTimeout(function () {
+              submitPassword(passwordBuffer);
+            }, 140);
+          }
+        }
+      });
+
+      // Typing into password input
+      pwdInput.addEventListener('input', function () {
+        passwordBuffer = pwdInput.value.replace(/\D/g, '').slice(0, 4);
+        pwdError.textContent = '';
+        syncDots();
+        if (passwordBuffer.length === 4) {
+          setTimeout(function () {
+            submitPassword(passwordBuffer);
+          }, 140);
+        }
+      });
+
+      pwdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          submitPassword(pwdInput.value);
+        }
+      });
+
+      unlockBtn.addEventListener('click', function () {
+        submitPassword(pwdInput.value);
+      });
+
+      // Stitched metallic clasp / guaranteed instant open bypass
+      openNowBtn.addEventListener('click', function () {
+        unlockNotebook();
+      });
+
+      lockBtn.addEventListener('click', function () {
+        lockNotebook();
+      });
+
+      // Ambient non-blocking sparkles
+      const ambientLayer = document.getElementById('ambient-layer');
+      for (let i = 0; i < 16; i++) {
+        const star = document.createElement('span');
+        star.className = 'ambient-star';
+        star.textContent = i % 2 === 0 ? '✦' : '✧';
+        star.style.left = (Math.random() * 96) + '%';
+        star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        star.style.animationDuration = (Math.random() * 9 + 8) + 's';
+        star.style.animationDelay = (Math.random() * 7) + 's';
+        ambientLayer.appendChild(star);
+      }
+
+      // Time Counter: Since 9 / 2014 (NO day shown) + New Year 2027 Countdown
+      const START_YEAR = 2014;
+      const START_MONTH_INDEX = 8; // September
+
+      function updateCounters() {
+        const now = new Date();
+        let years = now.getFullYear() - START_YEAR;
+        let months = now.getMonth() - START_MONTH_INDEX;
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+        document.getElementById('cnt-years-months').textContent =
+          years + ' Years, ' + months + (months === 1 ? ' Month' : ' Months');
+
+        const ny2027 = new Date('2027-01-01T00:00:00');
+        const diff = ny2027 - now;
+        const nyEl = document.getElementById('ny-countdown');
+        if (diff <= 0) {
+          nyEl.textContent = '✨ Happy New Year 2027, Batbotyy! ✨';
+        } else {
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+          nyEl.textContent = days + 'd : ' + hrs + 'h : ' + mins + 'm : ' + secs + 's';
+        }
+      }
+      updateCounters();
+      setInterval(updateCounters, 1000);
+
+      // Web Audio API Music-Box Chime + Link Launcher
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicIcon = document.getElementById('music-icon');
+      const musicLabel = document.getElementById('music-label');
+      const reelLeft = document.getElementById('reel-left');
+      const reelRight = document.getElementById('reel-right');
+      const songLinkInput = document.getElementById('song-link-input');
+      const openSongBtn = document.getElementById('open-song-btn');
+      const songFeedback = document.getElementById('song-feedback');
+
+      let audioCtx = null;
+      let musicTimer = null;
+      let isPlaying = false;
+      let noteIdx = 0;
+      const melody = [523.25, 659.25, 783.99, 987.77, 880.0, 783.99, 659.25, 587.33];
+
+      function playChime(freq) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.3);
+      }
+
+      musicToggleBtn.addEventListener('click', function () {
+        if (!isPlaying) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioCtx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          playChime(melody[noteIdx % melody.length]);
+          noteIdx++;
+          musicTimer = setInterval(function () {
+            playChime(melody[noteIdx % melody.length]);
+            noteIdx++;
+          }, 920);
+          isPlaying = true;
+          musicIcon.textContent = '⏸';
+          musicLabel.textContent = 'Pause Music-Box Chime';
+          reelLeft.classList.add('animate-spin');
+          reelRight.classList.add('animate-spin');
+        } else {
+          clearInterval(musicTimer);
+          isPlaying = false;
+          musicIcon.textContent = '▶';
+          musicLabel.textContent = 'Play Music-Box Chime';
+          reelLeft.classList.remove('animate-spin');
+          reelRight.classList.remove('animate-spin');
+        }
+      });
+
+      openSongBtn.addEventListener('click', function () {
+        const url = songLinkInput.value.trim();
+        if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
+          songFeedback.textContent = 'Please paste a valid Spotify or YouTube link starting with https://';
+          songFeedback.classList.remove('hidden');
+          return;
+        }
+        songFeedback.classList.add('hidden');
+        saveSongLink(url);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // ============================================================
+      // IndexedDB + In-Memory Fallback Persistence for 8 Photos
+      // ============================================================
+      const DB_NAME = 'BatbotyyNotebookDB';
+      const DB_VERSION = 1;
+      const STORE_PHOTOS = 'photos';
+      const STORE_META = 'meta';
+      const PHOTO_COUNT = 8;
+
+      const memoryFallback = {
+        photos: {},
+        captions: {},
+        songLink: ''
+      };
+
+      let dbPromise = null;
+      let usingMemoryFallback = false;
+      const saveStatusBadge = document.getElementById('save-status-badge');
+      const backupFeedback = document.getElementById('backup-feedback');
+
+      function setSaveStatus(text, isWarning) {
+        if (!saveStatusBadge) return;
+        saveStatusBadge.textContent = text;
+        if (isWarning) {
+          saveStatusBadge.className = 'px-3 py-1 rounded-full bg-amber-950/70 border border-amber-300/40 text-amber-200 text-[11px] font-semibold';
+        } else {
+          saveStatusBadge.className = 'px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-300/40 text-emerald-200 text-[11px] font-semibold';
+        }
+      }
+
+      function openNotebookDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise(function (resolve) {
+          try {
+            if (!('indexedDB' in window)) {
+              usingMemoryFallback = true;
+              setSaveStatus('Saved in memory (private mode)', true);
+              resolve(null);
+              return;
+            }
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = function (event) {
+              const db = event.target.result;
+              if (!db.objectStoreNames.contains(STORE_PHOTOS)) {
+                db.createObjectStore(STORE_PHOTOS, { keyPath: 'slot' });
+              }
+              if (!db.objectStoreNames.contains(STORE_META)) {
+                db.createObjectStore(STORE_META, { keyPath: 'key' });
+              }
+            };
+            req.onsuccess = function () {
+              resolve(req.result);
+            };
+            req.onerror = function () {
+              usingMemoryFallback = true;
+              setSaveStatus('Saved in memory (storage blocked)', true);
+              resolve(null);
+            };
+          } catch (err) {
+            usingMemoryFallback = true;
+            setSaveStatus('Saved in memory (storage blocked)', true);
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      function getDefaultPlaceholder(slot) {
+        const n = slot + 1;
+        return 'https://placehold.co/400x400/f2e4c4/6b1f2e?text=Memory+' + n;
+      }
+
+      function compressFileToDataUrl(file, maxSide, quality) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onerror = function () { reject(new Error('Failed to read image')); };
+          reader.onload = function () {
+            const img = new Image();
+            img.onerror = function () { resolve(reader.result); };
+            img.onload = function () {
+              try {
+                let w = img.width;
+                let h = img.height;
+                if (w > maxSide || h > maxSide) {
+                  if (w > h) {
+                    h = Math.round((h * maxSide) / w);
+                    w = maxSide;
+                  } else {
+                    w = Math.round((w * maxSide) / h);
+                    h = maxSide;
+                  }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+              } catch (e) {
+                resolve(reader.result);
+              }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function savePhotoSlot(slot, dataUrl) {
+        memoryFallback.photos[slot] = dataUrl;
+        const db = await openNotebookDB();
+        if (!db) return;
+        try {
+          await new Promise(function (resolve, reject) {
+            const tx = db.transaction(STORE_PHOTOS, 'readwrite');
+            const store = tx.objectStore(STORE_PHOTOS);
+            if (dataUrl) {
+              store.put({ slot: Number(slot), dataUrl: dataUrl, updatedAt: Date.now() });
+            } else {
+              store.delete(Number(slot));
+            }
+            tx.oncomplete = resolve;
+            tx.onerror = reject;
+          });
+          setSaveStatus('✓ Saved locally', false);
+        } catch (err) {
+          usingMemoryFallback = true;
+          setSaveStatus('Saved in memory (storage full)', true);
+        }
+      }
+
+      async function saveMetaValue(key, value) {
+        if (key === 'songLink') memoryFallback.songLink = value;
+        if (key === 'captions') memoryFallback.captions = value;
+        const db = await openNotebookDB();
+        if (!db) return;
+        try {
+          await new Promise(function (resolve, reject) {
+            const tx = db.transaction(STORE_META, 'readwrite');
+            tx.objectStore(STORE_META).put({ key: key, value: value });
+            tx.oncomplete = resolve;
+            tx.onerror = reject;
+          });
+          setSaveStatus('✓ Saved locally', false);
+        } catch (err) {
+          usingMemoryFallback = true;
+          setSaveStatus('Saved in memory', true);
+        }
+      }
+
+      function saveSongLink(url) {
+        saveMetaValue('songLink', url);
+      }
+
+      function collectCaptions() {
+        const captions = {};
+        document.querySelectorAll('[data-caption-slot]').forEach(function (input) {
+          const slot = Number(input.getAttribute('data-caption-slot'));
+          captions[slot] = input.value;
+        });
+        return captions;
+      }
+
+      function applyPhotoToDom(slot, dataUrl) {
+        const img = document.getElementById('photo-' + slot);
+        if (!img) return;
+        img.src = dataUrl || getDefaultPlaceholder(slot);
+      }
+
+      async function handlePhotoFile(slot, file) {
+        if (!file || !file.type || !file.type.startsWith('image/')) return;
+        setSaveStatus('Saving photo...', false);
+        const compressed = await compressFileToDataUrl(file, 900, 0.82);
+        applyPhotoToDom(slot, compressed);
+        await savePhotoSlot(slot, compressed);
+      }
+
+      async function clearPhotoSlot(slot) {
+        const input = document.getElementById('photo-input-' + slot);
+        if (input) input.value = '';
+        applyPhotoToDom(slot, null);
+        await savePhotoSlot(slot, null);
+      }
+
+      async function loadPersistedData() {
+        const db = await openNotebookDB();
+        if (!db) {
+          for (let i = 0; i < PHOTO_COUNT; i++) {
+            if (memoryFallback.photos[i]) applyPhotoToDom(i, memoryFallback.photos[i]);
+            const capInput = document.querySelector('[data-caption-slot="' + i + '"]');
+            if (capInput && typeof memoryFallback.captions[i] === 'string') {
+              capInput.value = memoryFallback.captions[i];
+            }
+          }
+          if (memoryFallback.songLink) songLinkInput.value = memoryFallback.songLink;
+          return;
+        }
+
+        try {
+          const photoRecords = await new Promise(function (resolve) {
+            const tx = db.transaction(STORE_PHOTOS, 'readonly');
+            const req = tx.objectStore(STORE_PHOTOS).getAll();
+            req.onsuccess = function () { resolve(req.result || []); };
+            req.onerror = function () { resolve([]); };
+          });
+
+          photoRecords.forEach(function (rec) {
+            if (rec && typeof rec.slot === 'number' && rec.dataUrl) {
+              memoryFallback.photos[rec.slot] = rec.dataUrl;
+              applyPhotoToDom(rec.slot, rec.dataUrl);
+            }
+          });
+
+          const metaRecords = await new Promise(function (resolve) {
+            const tx = db.transaction(STORE_META, 'readonly');
+            const req = tx.objectStore(STORE_META).getAll();
+            req.onsuccess = function () { resolve(req.result || []); };
+            req.onerror = function () { resolve([]); };
+          });
+
+          metaRecords.forEach(function (rec) {
+            if (!rec) return;
+            if (rec.key === 'captions' && rec.value && typeof rec.value === 'object') {
+              memoryFallback.captions = rec.value;
+              for (let i = 0; i < PHOTO_COUNT; i++) {
+                const capInput = document.querySelector('[data-caption-slot="' + i + '"]');
+                if (capInput && typeof rec.value[i] === 'string') {
+                  capInput.value = rec.value[i];
+                }
+              }
+            }
+            if (rec.key === 'songLink' && typeof rec.value === 'string') {
+              memoryFallback.songLink = rec.value;
+              songLinkInput.value = rec.value;
+            }
+          });
+          setSaveStatus('✓ Saved locally', false);
+        } catch (err) {
+          usingMemoryFallback = true;
+          setSaveStatus('Saved in memory', true);
+        }
+      }
+
+      // Polaroid File Upload Preview + Clear + Drag-and-Drop (no double-triggering)
+      const polaroidGrid = document.getElementById('polaroid-grid');
+
+      polaroidGrid.addEventListener('change', function (e) {
+        const input = e.target.closest('.photo-input');
+        if (!input || !input.files || !input.files[0]) return;
+        const slot = Number(input.getAttribute('data-slot'));
+        handlePhotoFile(slot, input.files[0]);
+      });
+
+      polaroidGrid.addEventListener('click', function (e) {
+        const clearBtn = e.target.closest('[data-clear-slot]');
+        if (!clearBtn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const slot = Number(clearBtn.getAttribute('data-clear-slot'));
+        clearPhotoSlot(slot);
+      });
+
+      polaroidGrid.addEventListener('input', function (e) {
+        const capInput = e.target.closest('[data-caption-slot]');
+        if (!capInput) return;
+        saveMetaValue('captions', collectCaptions());
+      });
+
+      songLinkInput.addEventListener('change', function () {
+        saveMetaValue('songLink', songLinkInput.value.trim());
+      });
+
+      polaroidGrid.querySelectorAll('.polaroid').forEach(function (card) {
+        const slot = Number(card.getAttribute('data-slot'));
+        card.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          card.classList.add('drag-over');
+        });
+        card.addEventListener('dragleave', function () {
+          card.classList.remove('drag-over');
+        });
+        card.addEventListener('drop', function (e) {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handlePhotoFile(slot, file);
+        });
+      });
+
+      // Export / Import Backup JSON
+      const exportBackupBtn = document.getElementById('export-backup-btn');
+      const importBackupInput = document.getElementById('import-backup-input');
+
+      exportBackupBtn.addEventListener('click', async function () {
+        try {
+          const photos = [];
+          for (let i = 0; i < PHOTO_COUNT; i++) {
+            const img = document.getElementById('photo-' + i);
+            const persisted = memoryFallback.photos[i] || (img && img.src.startsWith('data:image/') ? img.src : null);
+            photos.push({ slot: i, dataUrl: persisted });
+          }
+          const payload = {
+            app: 'BatbotyyNotebook2027',
+            exportedAt: new Date().toISOString(),
+            songLink: songLinkInput.value.trim(),
+            captions: collectCaptions(),
+            photos: photos
+          };
+          const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'batbotyy-notebook-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          backupFeedback.textContent = 'Backup exported! Share or keep it safe.';
+        } catch (err) {
+          backupFeedback.textContent = 'Could not export backup.';
+        }
+      });
+
+      importBackupInput.addEventListener('change', function () {
+        const file = importBackupInput.files && importBackupInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function () {
+          try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            if (!data || !Array.isArray(data.photos)) {
+              backupFeedback.textContent = 'Invalid backup file.';
+              return;
+            }
+            if (typeof data.songLink === 'string') {
+              songLinkInput.value = data.songLink;
+              await saveMetaValue('songLink', data.songLink);
+            }
+            if (data.captions && typeof data.captions === 'object') {
+              for (let i = 0; i < PHOTO_COUNT; i++) {
+                const capInput = document.querySelector('[data-caption-slot="' + i + '"]');
+                if (capInput && typeof data.captions[i] === 'string') {
+                  capInput.value = data.captions[i];
+                }
+              }
+              await saveMetaValue('captions', collectCaptions());
+            }
+            for (const item of data.photos) {
+              if (item && typeof item.slot === 'number' && item.slot >= 0 && item.slot < PHOTO_COUNT) {
+                const dataUrl = typeof item.dataUrl === 'string' && item.dataUrl.startsWith('data:image/') ? item.dataUrl : null;
+                applyPhotoToDom(item.slot, dataUrl);
+                await savePhotoSlot(item.slot, dataUrl);
+              }
+            }
+            backupFeedback.textContent = 'Backup restored across all 8 frames!';
+          } catch (err) {
+            backupFeedback.textContent = 'Could not read backup JSON.';
+          } finally {
+            importBackupInput.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      loadPersistedData();
+
+      // Secret Surprise Envelope
+      const envelope = document.getElementById('secret-envelope');
+      envelope.addEventListener('click', function () {
+        const opening = !envelope.classList.contains('open');
+        envelope.classList.toggle('open');
+        if (opening) {
+          launchConfetti(34);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
